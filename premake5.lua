@@ -1,5 +1,5 @@
 local to = ".build/"..(_ACTION or "nullaction")
-local toolchain = _OPTIONS["vsver"] or "vs2022"
+local toolchain = _OPTIONS["vsver"] or "vs2026"
 
 if _ACTION == "gmake2" then
     error("Use `premake5 gmake` instead; gmake2 neglects to link resources.")
@@ -85,7 +85,7 @@ define_exe("dirx")
 --------------------------------------------------------------------------------
 local any_warnings_or_failures = nil
 local msbuild_locations = {
-    "c:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin",
+    "c:\\Program Files\\Microsoft Visual Studio\\6\\Enterprise\\MSBuild\\Current\\Bin",
     "c:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Enterprise\\MSBuild\\Current\\Bin",
     "c:\\Program Files (x86)\\Microsoft Visual Studio\\2017\\Enterprise\\MSBuild\\Current\\Bin",
 }
@@ -309,7 +309,7 @@ newaction {
             if have_msbuild then
                 target = target or "build"
 
-                toolchain = _OPTIONS["vsver"] or "vs2022"
+                toolchain = _OPTIONS["vsver"] or "vs2026"
                 exec(premake .. " " .. toolchain)
                 os.chdir(".build/" .. toolchain)
 
@@ -409,7 +409,7 @@ newaction {
     trigger = "manifest",
     description = "Dirx: generate app manifest",
     execute = function ()
-        toolchain = _OPTIONS["vsver"] or "vs2022"
+        toolchain = _OPTIONS["vsver"] or "vs2026"
         local outdir = path.getabsolute(".build/" .. toolchain .. "/bin").."/"
 
         local version = parse_version_file()

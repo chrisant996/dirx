@@ -535,7 +535,7 @@ DirX uses [Premake](http://premake.github.io) to generate Visual Studio solution
 
 1. Cd to your clone of dirx.
 2. Run <code>premake5.exe <em>toolchain</em></code> (where <em>toolchain</em> is one of Premake's actions - see `premake5.exe --help`).
-3. Build scripts will be generated in <code>.build\\<em>toolchain</em></code>. For example `.build\vs2022\dirx.sln`.
+3. Build scripts will be generated in <code>.build\\<em>toolchain</em></code>. For example `.build\vs2026\dirx.sln`.
 4. Call your toolchain of choice (Visual Studio, msbuild.exe, etc).
 
 ## License
